@@ -2,7 +2,7 @@
 
 **A PyTorch model for predicting listed residential sale prices on Divar.**
 
-Built for the Machine Learning course at Sharif University of Technology (Fall 2026, Homework 3). The model predicts `price_value` in Iranian tomans for apartments, houses and villas, and land or older properties. The Quera leaderboard evaluates predictions using **RMSLE**, where lower is better.
+Built for the Machine Learning course at Sharif University of Technology (Fall 2026, Homework 3). The model predicts `price_value` in Iranian tomans for apartments, houses and villas, and land or older properties.
 
 ## Approach
 
@@ -13,14 +13,7 @@ The public training listings are mostly from Solar Hijri year 1403, while the as
 3. **Train a single MLP.** Three fully connected hidden layers (`256 → 256 → 128`) use SiLU and 10% dropout. A linear shortcut connects the inputs to the scalar output. The CPU training loop uses AdamW and MSE on standardized `log1p(price_value)` targets for 15 epochs.
 4. **Calibrate and export.** A constant shift in log space adjusts predictions to an overall price level estimated from earlier public leaderboard feedback for this specific test set. Predictions are converted back to tomans and written in test row order.
 
-## Results
 
-| Evaluation | Recorded v3 result |
-| --- | ---: |
-| Quera public leaderboard | **77/100** (approximately **0.73 RMSLE**) |
-| Local test-like validation | **0.83–0.84** centered log RMSE |
-
-The local validation holds out entire small cities as well as a sample of listings from the remaining cities. It removes the mean log error before computing the centered metric. The public score covers the competition's public subset. A private leaderboard result was unavailable when these results were documented.
 
 ## Train and run
 
