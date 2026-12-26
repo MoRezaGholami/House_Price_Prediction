@@ -1,0 +1,38 @@
+# Python / env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large / regenerable data
+data/hf_cache/
+data/train_residential_sell.csv
+data/*.csv
+
+# Model artifacts (rebuilt by train.py)
+artifacts/
+/submission.csv
+/submission_rebuilt.csv
+/submissions/
+/divar_hw3_submission.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Temp
+_pdf_extract.txt
+*.log
+.tmp/
+
+# Course-provided files
+/test.csv
+/sample_submission.csv
+/ML - Fall 2026 - HW3 MiniProject.pdf
